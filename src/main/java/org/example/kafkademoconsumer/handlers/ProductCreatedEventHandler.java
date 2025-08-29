@@ -16,7 +16,7 @@ import org.example.kafkademocore.ProductCreatedEvent;
 import org.springframework.transaction.annotation.Transactional;
 
 @Component
-@KafkaListener(topics = "product-created-events-topic")
+@KafkaListener(topics = "product-created-events-topic") // By default, it looks for a bean named kafkaListenerContainerFactory
 public class ProductCreatedEventHandler {
     private final Logger LOGGER = LoggerFactory.getLogger(this.getClass());
     private final ProcessedEventRepository processedEventRepository;
@@ -26,16 +26,15 @@ public class ProductCreatedEventHandler {
         this.processedEventRepository = processedEventRepository;
     }
 
-    // this method will be called automatically once the message appears in
-    // the topic
+    // the handler method will be called automatically once the message
+    // appears in the topic
     @Transactional // if the method throws an exception, then any changes in
     // the database will be rolled back
     @KafkaHandler // annotation used withing a Kafka listener class to handle
-    // specific message types.
+    // specific message types. By default, it looks for a bean named kafkaListenerContainerFactory
     public void handle(
             @Payload ProductCreatedEvent productCreatedEvent, @Header(value =
-                    "messageId", required = true) String messageId,
-            @Header(KafkaHeaders.RECEIVED_KEY) String messageKey) {
+                    "messageId", required = true) String messageId) {
 
         LOGGER.info("RECEIVED EVENT {}", productCreatedEvent.getTitle());
 

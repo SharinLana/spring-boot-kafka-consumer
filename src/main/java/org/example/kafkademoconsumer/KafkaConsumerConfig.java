@@ -1,6 +1,6 @@
 package org.example.kafkademoconsumer;
 
-import com.fasterxml.jackson.databind.JsonSerializer;
+import org.springframework.kafka.support.serializer.JsonSerializer;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
@@ -50,6 +50,9 @@ public class KafkaConsumerConfig {
                    environment.getProperty(
                            "spring.kafka.consumer.properties.spring.json" +
                            ".trusted.packages"));
+        config.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG,
+                   environment.getProperty("spring.kafka.consumer" +
+                                           ".auto-offset-reset"));
 
         return new DefaultKafkaConsumerFactory<>(config,
                                                  new StringDeserializer(),
